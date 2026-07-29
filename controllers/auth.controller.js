@@ -36,7 +36,7 @@ exports.signup = async (req, res) => {
         if (err.code === 'ER_DUP_ENTRY') {
             return res.status(409).json({ error: 'An account with this email already exists.' });
         }
-        res.status(500).json({ error: 'Could not create account.' });
+        res.status(500).json({ error: `Could not create account. ${err.stack}` });
     }
 };
 
