@@ -13,6 +13,10 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 
+// Trust the first hop (nginx) so req.ip and express-rate-limit read the real
+// client IP from X-Forwarded-For instead of nginx's own address.
+app.set('trust proxy', 1);
+
 // Middleware
 app.use(cors());
 app.use(express.json());
